@@ -1,10 +1,8 @@
+import { StreamService } from './stream.service';
 export declare class StreamController {
+    private readonly streamService;
+    constructor(streamService: StreamService);
     stream(): import("rxjs").Observable<{
-        data: {
-            sequence: number;
-            message: string;
-            timestamp: string;
-            status: string;
-        };
+        data: any;
     }>;
 }

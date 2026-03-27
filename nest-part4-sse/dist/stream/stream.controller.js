@@ -11,16 +11,16 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.StreamController = void 0;
 const common_1 = require("@nestjs/common");
-const rxjs_1 = require("rxjs");
+const operators_1 = require("rxjs/operators");
+const stream_service_1 = require("./stream.service");
 let StreamController = class StreamController {
+    streamService;
+    constructor(streamService) {
+        this.streamService = streamService;
+    }
     stream() {
-        return (0, rxjs_1.interval)(2000).pipe((0, rxjs_1.map)(count => ({
-            data: {
-                sequence: count + 1,
-                message: `You are event ${count + 1}`,
-                timestamp: new Date().toISOString(),
-                status: 'processing'
-            }
+        return this.streamService.getCounterStream().pipe((0, operators_1.map)(payload => ({
+            data: payload
         })));
     }
 };
@@ -32,6 +32,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], StreamController.prototype, "stream", null);
 exports.StreamController = StreamController = __decorate([
-    (0, common_1.Controller)()
+    (0, common_1.Controller)(),
+    __metadata("design:paramtypes", [stream_service_1.StreamService])
 ], StreamController);
 //# sourceMappingURL=stream.controller.js.map
