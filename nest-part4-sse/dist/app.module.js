@@ -10,14 +10,16 @@ exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const stream_controller_1 = require("./stream/stream.controller");
 const stream_service_1 = require("./stream/stream.service");
+const file_generated_controller_1 = require("./file-generated/file-generated.controller");
+const file_generated_service_1 = require("./file-generated/file-generated.service");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [],
-        controllers: [stream_controller_1.StreamController],
-        providers: [stream_service_1.StreamService],
+        controllers: [stream_controller_1.StreamController, file_generated_controller_1.FileGeneratedController],
+        providers: [stream_service_1.StreamService, file_generated_service_1.FileGeneratedService],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map

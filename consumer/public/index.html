@@ -37,11 +37,19 @@
   Warehouse View
 </button>
 
+<button onclick="goToStream()">
+  Stream View
+</button>
+
 <pre id="output">
 Click a button to load data.
 </pre>
 
 <script>
+function goToStream() {
+  window.location.href = "/stream.html";
+}
+
 function loadView(viewType) {
 
   const endpoint = `http://localhost:3000/file-generated?view=${viewType}`;
