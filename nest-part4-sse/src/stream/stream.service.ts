@@ -1,13 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { Observable } from 'rxjs';
-import { NetworkTemporalSource } from './domain/network-temporal-source';
+import { interval } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable()
 export class StreamService {
 
-  private source = new NetworkTemporalSource();
-
-  getCounterStream(): Observable<any> {
-    return this.source.getStream();
+  getCounterStream() {
+    return interval(2000).pipe(
+      map(count => ({
+        sequence: count + 1,
+        message: `You are event ${count + 1}`,
+        timestamp: new Date().toISOString(),
+        status: count % 3 === 0 ? 'complete' : 'processing'
+      }))
+    );
   }
 }

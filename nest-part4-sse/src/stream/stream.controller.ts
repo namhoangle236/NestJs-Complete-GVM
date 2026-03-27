@@ -1,21 +1,18 @@
 import { Controller, Sse } from '@nestjs/common';
-import { interval, map } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { StreamService } from './stream.service';
 
 @Controller()
 export class StreamController {
 
+  constructor(private readonly streamService: StreamService) {}
+
   @Sse('stream')
   stream() {
-    return interval(2000).pipe(
-      map(count => ({
-        data: {
-          sequence: count + 1,
-          message: `You are event ${count + 1}`,
-          timestamp: new Date().toISOString(),
-          status: 'processing'
-        }
+    return this.streamService.getCounterStream().pipe(
+      map(payload => ({
+        data: payload
       }))
     );
   }
-
 }
