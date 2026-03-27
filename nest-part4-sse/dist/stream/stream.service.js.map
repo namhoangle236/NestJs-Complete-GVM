@@ -1,0 +1,1 @@
+{"version":3,"file":"stream.service.js","sourceRoot":"","sources":["../../src/stream/stream.service.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAA4C;AAE5C,8EAAyE;AAGlE,IAAM,aAAa,GAAnB,MAAM,aAAa;IAEhB,MAAM,GAAG,IAAI,+CAAqB,EAAE,CAAC;IAE7C,gBAAgB;QACd,OAAO,IAAI,CAAC,MAAM,CAAC,SAAS,EAAE,CAAC;IACjC,CAAC;CACF,CAAA;AAPY,sCAAa;wBAAb,aAAa;IADzB,IAAA,mBAAU,GAAE;GACA,aAAa,CAOzB"}
